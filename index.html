@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kdorhi Anime Portfolio - Anime Content Creator</title>
+    <style>
+        /* All CSS styles inlined here */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #1a1a1a; /* Dark background for anime vibe */
+        }
+
+        header {
+            background-color: #ff6b6b; /* Anime-inspired red accent */
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        section {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            color: white; /* White text on dark background */
+        }
+
+        #about {
+            background-color: #333;
+            text-align: center;
+        }
+
+        #portfolio {
+            background-color: #2c2c2c; /* Slightly lighter dark for contrast */
+        }
+
+        .video-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .video-item {
+            display: none;
+            text-align: center;
+        }
+
+        .video-item.active {
+            display: block;
+        }
+
+        iframe {
+            max-width: 100%;
+            height: auto;
+        }
+
+        footer {
+            background-color: #ff6b6b;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        footer a {
+            color: #fff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .video-gallery {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Kdorhi Anime Portfolio</h1>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="https://www.youtube.com/@kdorhianime2005" target="_blank">YouTube Channel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2>About Kdorhi Anime</h2>
+        <p>I'm Kdorhi, an anime enthusiast creating reviews, discussions, and AMVs on the latest series. Dive into the world of anime with me—check out my videos below!</p>
+    </section>
+
+    <section id="portfolio">
+        <h2>My Anime Portfolio</h2>
+        <p>Explore my anime content, from in-depth reviews to fun discussions. Visit my <a href="https://www.youtube.com/@kdorhianime2005" target="_blank">YouTube channel</a> for the full collection.</p>
+        
+        <!-- Video Gallery (Using Your Real Video IDs) -->
+        <div class="video-gallery">
+            <div class="video-item active" data-video="S2YdBttoLRw">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/S2YdBttoLRw" frameborder="0" allowfullscreen></iframe>
+                <p>Your First Anime Video Title (Update with actual title, e.g., Anime Review)</p>
+            </div>
+            <div class="video-item" data-video="BWPRpVF4FB8">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/BWPRpVF4FB8" frameborder="0" allowfullscreen></iframe>
+                <p>Your Second Anime Video Title (Update with actual title, e.g., Top Anime Picks)</p>
+            </div>
+            <!-- Add more videos as needed -->
+        </div>
+        
+        <!-- Optional: Embed a YouTube Playlist for Channel Integration (Using Your Real Playlist ID) -->
+        <h3>My Latest Anime Playlist</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PL6CuGGkEYIEL1j9haoK_RYhc7Q7zkrj1g" frameborder="0" allowfullscreen></iframe>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Kdorhi Anime. Follow for more anime content on <a href="https://www.youtube.com/@kdorhianime2005" target="_blank">YouTube</a>.</p>
+    </footer>
+
+    <script>
+        // All JavaScript inlined here
+        // Simple video gallery toggle (for static embeds)
+        const videoItems = document.querySelectorAll('.video-item');
+        const gallery = document.querySelector('.video-gallery');
+
+        videoItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Hide all videos
+                videoItems.forEach(v => v.classList.remove('active'));
+                // Show clicked video
+                item.classList.add('active');
+            });
+        });
+
+        // Optional: Auto-load first video on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (videoItems.length > 0) {
+                videoItems[0].classList.add('active');
+            }
+        });
+
+        // Dynamic Video Loading via YouTube API (Auto-Updates with New Uploads)
+        // Replace 'YOUR_API_KEY' and 'YOUR_CHANNEL_ID' below
+        const apiKey = 'YOUR_API_KEY';  // Get from Google Cloud Console
+        const channelId = 'YOUR_CHANNEL_ID';  // Your channel ID (e.g., UCkdorhiAnime123)
+
+        async function loadVideos() {
+            try {
+                const response = await fetch(`https://www.googleapis.com/youtube/v3/search?key=${apiKey}&channelId=${channelId}&part=snippet,id&order=date&maxResults=5&type=video`);
+                const data = await response.json();
+                const gallery = document.querySelector('.video-gallery');
+                gallery.innerHTML = '';  // Clear static embeds if using dynamic
+                data.items.forEach(item => {
+                    const videoDiv = document.createElement('div');
+                    videoDiv.className = 'video-item';
+                    videoDiv.innerHTML = `
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/${item.id.videoId}" frameborder="0" allowfullscreen></iframe>
+                        <p>${item.snippet.title}</p>
+                    `;
+                    gallery.appendChild(videoDiv);
+                });
+                // Activate first video
+                if (gallery.children.length > 0) gallery.children[0].classList.add('active');
+            } catch (error) {
+                console.error('Error loading videos:', error);
+            }
+        }
+
+        // Load videos on page load (uncomment to enable dynamic loading)
+        // document.addEventListener('DOMContentLoaded', loadVideos);
+    </script>
+</body>
+</html>
